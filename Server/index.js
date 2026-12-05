@@ -5,7 +5,9 @@ import { pool } from "./db.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.CLIENT_URL || "http://localhost:5173"
+}));
 app.use(express.json());
 
 // Test API
@@ -265,9 +267,13 @@ app.get("/api/barangays", async (req, res) => {
     });
   }
 });
-// Start server
-const PORT = process.env.PORT || 5000;
+// Start server locally; export app for Vercel
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+export default app;
