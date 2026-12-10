@@ -1,19 +1,4 @@
--- =============================================================================
--- NutriTrack - Supabase PostgreSQL Schema
--- Converted from the original MySQL database.
--- Scope: Barangay Pugay, San Jose, Camarines Sur
---
--- Original db_project.sql remains unchanged.
--- This file contains all 11 table structures. Import table data separately
--- through CSV in foreign-key dependency order.
---
--- Instructor requirement: child is the major CRUD table and must have an
--- auto-increment primary key. To preserve the original child references:
---   * child_record_id is the new auto-increment primary key.
---   * child_id remains UNIQUE and is used by the original related tables.
---   * child_id is UUID with a generated default for newly added children.
--- Existing UUID values from the original database remain valid.
--- =============================================================================
+
 
 -- 1. BARANGAY
 CREATE TABLE barangay (
