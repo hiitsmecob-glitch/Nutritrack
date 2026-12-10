@@ -68,14 +68,18 @@ The `child` table is the main CRUD table. The `barangay` table is used as a look
 ## Project Structure
 
 ```text
-NutriTrack/
+NutriTrack2.0/
 ├── Client/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
 ├── Server/
+│   ├── index.js
+│   └── package.json
 ├── Database/
 │   ├── db_project.sql
 │   └── supabase_schema.sql
 ├── .gitignore
-├── package.json
 └── README.md
 ```
 
@@ -144,8 +148,8 @@ The following adjustments were made:
 
 - MySQL data types and syntax were converted to PostgreSQL equivalents.
 - The `child` table uses `child_record_id` as an auto-incrementing primary key for CRUD operations.
-- The original `child_id` UUID was retained as a unique identifier.
-- Some ID columns were adjusted to `VARCHAR(36)` to accommodate the existing identifier values.
+- The original `child_id` UUID was retained as a unique identifier for existing relationships.
+- UUID columns were converted to PostgreSQL UUID data types.
 - Foreign key relationships were retained and adapted to the PostgreSQL schema.
 - Row Level Security (RLS) was enabled on the database tables.
 
