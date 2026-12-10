@@ -1,5 +1,3 @@
-
-
 -- 1. BARANGAY
 CREATE TABLE barangay (
     barangay_id   UUID PRIMARY KEY,
