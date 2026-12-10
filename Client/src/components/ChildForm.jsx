@@ -6,7 +6,11 @@ import {
   NAME_MAX,
   ADDRESS_MAX,
 } from "../constants.js";
-import { todayISO, validateChild } from "../utils.js";
+import {
+  NAME_EXTENSIONS,
+  todayISO,
+  validateChild,
+} from "../utils.js";
 import { Notice } from "./Status.jsx";
 
 export default function ChildForm({
@@ -72,13 +76,19 @@ export default function ChildForm({
         first_name: values.first_name.trim(),
         middle_name: values.middle_name.trim(),
         last_name: values.last_name.trim(),
+
+        // Optional name extension
+        name_extension: values.name_extension?.trim() || null,
+
         birth_date: values.birth_date,
+
         sex:
           values.sex === "Male"
             ? "M"
             : values.sex === "Female"
               ? "F"
               : values.sex,
+
         address: values.address.trim(),
       };
 
@@ -140,6 +150,24 @@ export default function ChildForm({
             {...field("last_name")}
           />
           {fieldError("last_name")}
+        </label>
+      </div>
+
+      {/* NAME EXTENSION */}
+      <div className="row">
+        <label>
+          <span>Name Extension (Optional)</span>
+          <select {...field("name_extension")}>
+            <option value="">None</option>
+
+            {NAME_EXTENSIONS.map((extension) => (
+              <option key={extension} value={extension}>
+                {extension}
+              </option>
+            ))}
+          </select>
+
+          {fieldError("name_extension")}
         </label>
       </div>
 
